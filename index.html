@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omnisalud – Portal de Servicio al Cliente</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <div class="header__logo">
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="20" fill="#0ea5e9"/>
+          <path d="M20 10v20M10 20h20" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">Omni<strong>salud</strong></span>
+      </div>
+      <nav class="header__nav">
+        <a href="#servicios">Servicios</a>
+        <a href="#estado">Mi Estado</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header__actions">
+        <button class="btn btn--ghost" id="btnLogin">Iniciar sesión</button>
+        <button class="btn btn--primary" id="btnRegister">Registrarse</button>
+      </div>
+      <button class="hamburger" id="menuToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile nav -->
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#servicios">Servicios</a>
+      <a href="#estado">Mi Estado</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#faq">FAQ</a>
+      <hr />
+      <a href="#" id="mobileLogin">Iniciar sesión</a>
+      <a href="#" id="mobileRegister" class="btn btn--primary">Registrarse</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <span class="badge">Portal de Servicio al Cliente</span>
+        <h1>Tu salud, nuestra <span class="highlight">prioridad</span></h1>
+        <p>Gestiona tu póliza, agenda citas, consulta coberturas y comunícate con nuestros especialistas desde un solo lugar.</p>
+        <div class="hero__cta">
+          <button class="btn btn--primary btn--lg" onclick="scrollToSection('contacto')">Consultar ahora</button>
+          <button class="btn btn--outline btn--lg" onclick="scrollToSection('servicios')">Ver servicios</button>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <strong>+500K</strong>
+            <span>Afiliados activos</span>
+          </div>
+          <div class="stat">
+            <strong>24/7</strong>
+            <span>Atención disponible</span>
+          </div>
+          <div class="stat">
+            <strong>98%</strong>
+            <span>Satisfacción</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__card">
+        <div class="portal-card">
+          <h3>Acceso rápido</h3>
+          <div class="quick-links">
+            <a href="#" class="quick-link" onclick="return handleQuickLink(this, 'Póliza digital')">
+              <span class="ql-icon">📄</span>
+              <span>Póliza digital</span>
+            </a>
+            <a href="#" class="quick-link" onclick="return handleQuickLink(this, 'Agendar cita')">
+              <span class="ql-icon">📅</span>
+              <span>Agendar cita</span>
+            </a>
+            <a href="#" class="quick-link" onclick="return handleQuickLink(this, 'Reembolsos')">
+              <span class="ql-icon">💳</span>
+              <span>Reembolsos</span>
+            </a>
+            <a href="#" class="quick-link" onclick="return handleQuickLink(this, 'Red médica')">
+              <span class="ql-icon">🏥</span>
+              <span>Red médica</span>
+            </a>
+            <a href="#" class="quick-link" onclick="return handleQuickLink(this, 'Autorizaciones')">
+              <span class="ql-icon">✅</span>
+              <span>Autorizaciones</span>
+            </a>
+            <a href="#" class="quick-link" onclick="return handleQuickLink(this, 'Urgencias')">
+              <span class="ql-icon">🚑</span>
+              <span>Urgencias</span>
+            </a>
+          </div>
+          <div class="portal-notice">
+            <span>📞</span>
+            <span>Línea 24h: <strong>01 800 OMNI-SAL</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section" id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nuestros Servicios</h2>
+        <p>Todo lo que necesitas para cuidar tu bienestar y el de tu familia</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card card--blue">
+          <div class="card__icon">🩺</div>
+          <h3>Consultas médicas</h3>
+          <p>Accede a más de 3,000 médicos especialistas en toda la red. Agenda presencial o videoconsulta.</p>
+          <a href="#" class="card__link" onclick="return handleQuickLink(this, 'Consultas médicas')">Ver red médica →</a>
+        </div>
+        <div class="card card--green">
+          <div class="card__icon">💊</div>
+          <h3>Medicamentos</h3>
+          <p>Descuentos en farmacias afiliadas y entrega a domicilio de medicamentos de uso continuo.</p>
+          <a href="#" class="card__link" onclick="return handleQuickLink(this, 'Medicamentos')">Farmacia en línea →</a>
+        </div>
+        <div class="card card--purple">
+          <div class="card__icon">🔬</div>
+          <h3>Laboratorio & estudios</h3>
+          <p>Solicita análisis clínicos, rayos X, resonancias y más sin salir de casa.</p>
+          <a href="#" class="card__link" onclick="return handleQuickLink(this, 'Laboratorio')">Solicitar estudios →</a>
+        </div>
+        <div class="card card--orange">
+          <div class="card__icon">🧘</div>
+          <h3>Salud preventiva</h3>
+          <p>Programas de bienestar, chequeos anuales y campañas de vacunación incluidas en tu plan.</p>
+          <a href="#" class="card__link" onclick="return handleQuickLink(this, 'Salud preventiva')">Mi plan preventivo →</a>
+        </div>
+        <div class="card card--teal">
+          <div class="card__icon">🏥</div>
+          <h3>Hospitalización</h3>
+          <p>Cobertura integral en hospitales de primer nivel. Gestiona tu ingreso desde la app.</p>
+          <a href="#" class="card__link" onclick="return handleQuickLink(this, 'Hospitalización')">Ver cobertura →</a>
+        </div>
+        <div class="card card--pink">
+          <div class="card__icon">🧠</div>
+          <h3>Salud mental</h3>
+          <p>Sesiones de psicología y psiquiatría en línea incluidas en todos los planes familiares.</p>
+          <a href="#" class="card__link" onclick="return handleQuickLink(this, 'Salud mental')">Agendar sesión →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTADO DE SOLICITUD -->
+  <section class="section section--gray" id="estado">
+    <div class="container">
+      <div class="section-header">
+        <h2>Consulta el estado de tu solicitud</h2>
+        <p>Ingresa tu número de folio para verificar el avance de cualquier trámite</p>
+      </div>
+      <div class="tracker-widget">
+        <div class="tracker-form">
+          <input type="text" id="folioInput" placeholder="Ej. OMN-2024-00123" maxlength="20" />
+          <button class="btn btn--primary" onclick="checkStatus()">Consultar</button>
+        </div>
+        <div id="trackerResult" class="tracker-result hidden"></div>
+        <div class="tracker-steps" id="trackerSteps" style="display:none">
+          <div class="step completed" id="step1">
+            <div class="step__dot"></div>
+            <div class="step__label">Recibida</div>
+          </div>
+          <div class="step" id="step2">
+            <div class="step__dot"></div>
+            <div class="step__label">En revisión</div>
+          </div>
+          <div class="step" id="step3">
+            <div class="step__dot"></div>
+            <div class="step__label">Autorizada</div>
+          </div>
+          <div class="step" id="step4">
+            <div class="step__dot"></div>
+            <div class="step__label">Completada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section" id="contacto">
+    <div class="container">
+      <div class="section-header">
+        <h2>Contáctanos</h2>
+        <p>Nuestro equipo está listo para ayudarte de lunes a domingo</p>
+      </div>
+      <div class="contact-grid">
+        <!-- Canales de contacto -->
+        <div class="contact-channels">
+          <div class="channel-card">
+            <span class="channel-icon">📞</span>
+            <div>
+              <strong>Teléfono</strong>
+              <p>01 800 OMNI-SAL (666-4725)</p>
+              <small>Lun–Dom 6:00 am – 11:00 pm</small>
+            </div>
+          </div>
+          <div class="channel-card">
+            <span class="channel-icon">💬</span>
+            <div>
+              <strong>Chat en línea</strong>
+              <p>Respuesta inmediata</p>
+              <small>Disponible 24/7</small>
+            </div>
+          </div>
+          <div class="channel-card">
+            <span class="channel-icon">📧</span>
+            <div>
+              <strong>Correo electrónico</strong>
+              <p>atencion@omnisalud.mx</p>
+              <small>Respuesta en &lt; 4 horas</small>
+            </div>
+          </div>
+          <div class="channel-card">
+            <span class="channel-icon">📍</span>
+            <div>
+              <strong>Sucursales</strong>
+              <p>+120 oficinas en México</p>
+              <small>Ver mapa de sucursales</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+          <h3>Envíanos un mensaje</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label for="poliza">Número de póliza</label>
+              <input type="text" id="poliza" placeholder="OMN-000000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" placeholder="tu@correo.com" required />
+          </div>
+          <div class="form-group">
+            <label for="asunto">Asunto</label>
+            <select id="asunto" required>
+              <option value="">Selecciona una opción</option>
+              <option>Información sobre planes</option>
+              <option>Estado de reembolso</option>
+              <option>Autorización de servicio</option>
+              <option>Queja o sugerencia</option>
+              <option>Cancelación de póliza</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" rows="4" placeholder="Describe tu consulta..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Enviar mensaje</button>
+          <div id="formSuccess" class="form-success hidden">
+            ✅ Tu mensaje fue enviado. Te responderemos en menos de 4 horas.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--gray" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Preguntas frecuentes</h2>
+        <p>Encuentra respuesta a las dudas más comunes de nuestros afiliados</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            ¿Cómo solicito una autorización de servicio?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Puedes solicitar autorizaciones a través del portal, la app móvil o llamando a nuestra línea 24 horas. El tiempo de respuesta para autorizaciones urgentes es de 2 horas; para electivas, hasta 24 horas hábiles.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            ¿Cuánto tiempo tarda un reembolso?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Una vez que entregues la documentación completa, el reembolso se procesa en un máximo de 10 días hábiles. Puedes rastrear el estado usando tu folio en la sección "Mi Estado".</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            ¿Puedo agregar a un familiar a mi plan?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sí. Los planes familiares permiten incluir cónyuge e hijos menores de 25 años. Ingresa a "Mi Póliza" en el portal o contáctanos para iniciar el trámite; aplica a partir del siguiente período de vigencia.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            ¿Qué hago en caso de urgencia médica?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Dirígete al hospital más cercano de nuestra red y presenta tu credencial digital. En emergencias, el hospital puede atenderte aunque no sea de nuestra red; tendrás 24 horas para notificarnos y se cubrirá como emergencia.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            ¿Cómo descargo mi póliza digital?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Inicia sesión en el portal o la app, ve a "Mis Documentos" y selecciona "Descargar póliza en PDF". También puedes solicitar que te la enviemos por correo electrónico desde esa misma sección.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            ¿Cuál es el período de espera para enfermedades preexistentes?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>El período de espera varía según el plan: Plan Básico tiene 12 meses, Plan Plus 6 meses y Plan Premium 3 meses para condiciones preexistentes declaradas. Las urgencias no están sujetas a período de espera.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="header__logo" style="margin-bottom:1rem">
+          <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="20" fill="#0ea5e9"/>
+            <path d="M20 10v20M10 20h20" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="logo-text" style="color:white">Omni<strong>salud</strong></span>
+        </div>
+        <p>Cuidando tu salud y la de tu familia con la mejor cobertura médica de México.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Instagram">▣</a>
+          <a href="#" aria-label="WhatsApp">✆</a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#">Consultas médicas</a></li>
+          <li><a href="#">Hospitalización</a></li>
+          <li><a href="#">Medicamentos</a></li>
+          <li><a href="#">Salud preventiva</a></li>
+          <li><a href="#">Salud mental</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Mi cuenta</h4>
+        <ul>
+          <li><a href="#">Iniciar sesión</a></li>
+          <li><a href="#">Registrarme</a></li>
+          <li><a href="#">Mi póliza</a></li>
+          <li><a href="#">Reembolsos</a></li>
+          <li><a href="#">Autorizaciones</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Sobre Omnisalud</a></li>
+          <li><a href="#">Trabaja con nosotros</a></li>
+          <li><a href="#">Aviso de privacidad</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+          <li><a href="#">Regulación CNSF</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>© 2024 Omnisalud S.A. de C.V. Todos los derechos reservados. Reg. CNSF: 19-425-MX</p>
+        <p>Comisión Nacional de Seguros y Fianzas (CNSF) – Institución regulada y supervisada</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal__close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- CHAT BUBBLE -->
+  <button class="chat-bubble" id="chatBubble" onclick="openChat()" aria-label="Chat en vivo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span class="chat-badge">1</span>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
